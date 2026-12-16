@@ -106,7 +106,7 @@ The code column cites functions and the line that each step depends on. `check.s
 | `Register` | the `AgentMethodSessionPrompt` case calls `registerPrompt`. It reads the prompt's `messageArrival`. When `a.sessionNewest[sessionID]` names a later arrival, it calls `cancel()` and returns. Otherwise it records `a.sessionNewest[sessionID] = arrival`, builds `pc := &promptCancel{...}`, calls `prev.cancel()`, stores `a.sessionCancels[sessionID] = pc`, checks the marker (`cancelledAt > arrival`), and prunes. |
 | `PromptReturns` | `a.agent.Prompt(reqCtx, p)` returns |
 | `Cleanup` | `donePrompt()`, the func that `registerPrompt` returned: under `a.mu`, `if a.sessionCancels[sessionID] == pc` then `delete` |
-| `Respond` | `handleInbound`: `c.handler(ctx, req.Method, req.Params)`, then `c.sendMessage(res)` |
+| `Respond` | `handleInbound`: `c.callHandler(ctx, req.Method, req.Params)` (which calls `c.handler` with the same ctx), then `c.sendMessage(res)` |
 | `Exit` | `receive`: the request goroutine's defer removes the request from `c.inflight` and `c.inflightArrivals` |
 | `Prune`, `PruneNewest` | `pruneCancelMarkers`: the markers and `sessionNewest` against `oldestInflightArrival`, then `dropOldestAbove` for each map |
 
