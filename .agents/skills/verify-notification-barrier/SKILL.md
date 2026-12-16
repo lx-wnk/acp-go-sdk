@@ -97,7 +97,7 @@ Each row names the function and quotes the code, never a line number: `check.sh`
 | `RecvNotification` | `receive`: `lastEnqueuedNotificationSeq++` and the non-blocking send under `notifyMu`. On a full queue: rollback, then `shutdownReceive(errNotificationQueueOverflow)`. A notification that does not fit the byte budget closes the connection before it is numbered: the overflow branch without the bump and the rollback, so the model's overflow covers it. |
 | `RecvResponse` | `handleResponse`: take `c.pending[idStr]` under `c.mu`, number the response and call its `arrived` func when set (the proxy's hook, which takes only the proxy's own lock), read the watermark under `notifyMu`. |
 | `RecvDeliver` | `handleResponse`: `pr.ch <- responseEnvelope{...}`. |
-| `RecvEOF` | `receive`: `scanner.Scan()` ends. |
+| `RecvEOF` | `receive`: `readMessage` returns EOF or a read error, and the loop ends. |
 | `ShutdownCancel` | `shutdownReceive`: `c.cancel(cause)`. |
 | `ShutdownClose` | `shutdownReceive`: close the queue (and the rejection queue, which only `writeRejections` reads), read `finalEnqueuedSeq`, start the drain goroutine. One action, because only `receive` writes `lastEnqueuedNotificationSeq`. |
 | `WorkerDequeue`, `WorkerExit` | `processNotifications`: `for queued := range c.notificationQueue`. |
