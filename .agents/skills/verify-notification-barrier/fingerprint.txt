@@ -1,5 +1,5 @@
 45fcde3482116e83f0f8f1000a67ad95f68ceccb91743d5e98746fdff2f7835b  func NewConnection(
-9e9c66de1c903c8cc732a98adc6d22a4dbc41c5899a015b0e1bf637ec48f997b  func (c *Connection) receive(
+c7c13cd76698fa3a4ac1eb102addb0d4c5a32c754edc624297ae46cf62c85f53  func (c *Connection) receive(
 e8eafb7268877add13c77477e0dc3016167f6a1ddb64ff1c9974f2e3e6ccc0e9  func (c *Connection) cancelRequestParams(
 5ffc4aa6e4164bf19e79ba13e8f57062113303385bdcd49768f01faa428d413c  func (c *Connection) handleCancelRequest(
 6f0ed9342a0e686e52962ef997d7fdf71c9fb2a0bc8bf3556d9b5ed480d4e2a6  func (c *Connection) shutdownReceive(
