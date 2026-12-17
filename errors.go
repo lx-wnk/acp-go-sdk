@@ -89,7 +89,10 @@ func toReqErr(err error) *RequestError {
 	if err == nil {
 		return nil
 	}
-	if re, ok := err.(*RequestError); ok {
+	// errors.As, not a type assertion: a handler may wrap the error with %w or
+	// errors.Join. A nil *RequestError in the chain is no answer, so it falls through.
+	var re *RequestError
+	if errors.As(err, &re) && re != nil {
 		return re
 	}
 	if errors.Is(err, context.Canceled) {

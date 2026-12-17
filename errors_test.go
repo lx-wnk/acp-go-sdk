@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"testing"
@@ -28,6 +29,39 @@ func TestToReqErr_DeadlineExceededMapsToInternalError(t *testing.T) {
 	}
 	if re.Code != -32603 {
 		t.Fatalf("expected code -32603, got %d", re.Code)
+	}
+}
+
+// A handler that wraps a *RequestError, with %w or errors.Join, still answers
+// with that error's code and message, not -32603.
+func TestToReqErr_WrappedRequestErrorKeepsItsCode(t *testing.T) {
+	invalid := NewInvalidParams(map[string]any{"field": "sessionId"})
+	for name, err := range map[string]error{
+		"fmt.Errorf %w": fmt.Errorf("load session: %w", invalid),
+		"errors.Join":   errors.Join(errors.New("extra context"), invalid),
+	} {
+		re := toReqErr(err)
+		if re != invalid {
+			t.Errorf("%s: toReqErr = %+v, want the wrapped -32602 error unchanged", name, re)
+		}
+	}
+}
+
+// A wrapped *RequestError wins over a context.Canceled beside it: the handler
+// chose that code on purpose.
+func TestToReqErr_WrappedRequestErrorWinsOverCancellation(t *testing.T) {
+	notFound := NewResourceNotFound("s1")
+	if re := toReqErr(errors.Join(context.Canceled, notFound)); re != notFound {
+		t.Fatalf("toReqErr = %+v, want the wrapped resource-not-found error", re)
+	}
+}
+
+// A nil *RequestError in an error chain is not an answer: the handler still
+// failed, so the peer gets -32603 rather than a success.
+func TestToReqErr_NilRequestErrorIsAnInternalError(t *testing.T) {
+	var nilErr *RequestError
+	if re := toReqErr(fmt.Errorf("wrapped: %w", nilErr)); re == nil || re.Code != -32603 {
+		t.Fatalf("toReqErr = %+v, want -32603", re)
 	}
 }
 
