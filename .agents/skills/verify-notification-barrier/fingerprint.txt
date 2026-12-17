@@ -16,7 +16,7 @@ a239159ff407a0e6819bc740cfe41b4cf2a780270e56543b9899a03174656446  func (c *Conne
 6632b6156f326675dd5e6bc89df29fd2eceb55d061bb61910ee4f3f65d4838a5  func (c *Connection) startPeerWait(
 be2432fed3f96a9cdb62bb48db871289743fb9b467160a218c7ca9041da16113  func (c *Connection) waitInboundBarrier(
 edb3eeb64a845734dc70d72f8447b16ffb70ec435787dba498a715d5a4008a45  func (c *Connection) notificationSeq(
-719c5469f4f88e37f854713b52465add02dee2c246a0ba8932f3ae672730d93e  func (c *Connection) handleInbound(
+6383e075f8c6be4cf334636f4843292ff6fe6cdfb57d29bc8135926627b0ebfd  func (c *Connection) handleInbound(
 a3bcc20db02fb595a3adffc6b935b6054783b319699280c7e86c022bb3e45cf2  func (c *Connection) sendInboundRequestError(
 944111e4c43873d7f3500e0f91943e5275783f66e52bb87ef5031d3eaedb13d6  func (c *Connection) queueRejection(
 749a42a628c64480a4990309e42137c913044abb2153519dc4fa0d94f976962b  func (c *Connection) cleanupPending(

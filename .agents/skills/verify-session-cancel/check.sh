@@ -209,7 +209,7 @@ has "$B_asc" "NewConnection(asc.handleWithExtensions," ||
 	drift "NewAgentSideConnection no longer dispatches through handleWithExtensions"
 in_order "$B_ext" "h.HandleExtensionMethod(ctx, method, params)" "return a.handle(ctx, method, params)" ||
 	drift "handleWithExtensions no longer passes the handler ctx on (StartPeerNote, RunCancel, Register)"
-in_order "$B_hin" "result, err := c.handler(ctx, req.Method, req.Params)" "_ = c.sendMessage(res)" ||
+in_order "$B_hin" "result, err := c.callHandler(ctx, req.Method, req.Params)" "_ = c.sendMessage(res)" ||
 	drift "handleInbound no longer runs the handler with its ctx, then sends the response (Respond)"
 in_order "$B_recv" "watermark := c.lastEnqueuedNotificationSeq" "c.inboundMessages++" \
 	"handlingRequest{conn: c, arrival: arrival}" "c.inflight[idKey] = cancel" "go func(" \
